@@ -57,13 +57,19 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- NAVBAR MINIMALIS PUTIH -->
+  <!-- NAVBAR MINIMALIS PUTIH + HAMBURGER MENU MOBILE -->
   <header class="bg-white/95 backdrop-blur-sm sticky top-0 z-40 border-b border-neutral-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
       
       <a href="#beranda" class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-lg bg-ubud-white text-white flex items-center justify-center font-semibold text-lg tracking-tight">
-          <img src="images/logo-ubud.png" alt="Logo Ubud Hotel & Cottages" class="w-12 h-12 object-contain" />
+        <div class="w-10 h-10 rounded-lg bg-white text-ubud-green flex items-center justify-center font-semibold text-lg tracking-tight overflow-hidden">
+          <img 
+            src="images/logo-ubud.png" 
+            alt="Logo Ubud Hotel & Cottages" 
+            class="w-12 h-12 object-contain"
+            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+          />
+          <span class="hidden w-full h-full rounded-lg border border-neutral-200 flex items-center justify-center text-sm font-bold text-ubud-green">U</span>
         </div>
         <div>
           <span class="text-base sm:text-lg font-semibold text-neutral-900 block leading-none">
@@ -75,6 +81,7 @@
         </div>
       </a>
 
+      <!-- Navigasi Desktop -->
       <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-neutral-600">
         <a href="#beranda" class="hover:text-neutral-900 transition">Beranda</a>
         <a href="#kamar-cottage" class="hover:text-neutral-900 transition">Kamar & Cottage</a>
@@ -84,13 +91,45 @@
         <a href="#lokasi-kebijakan" class="hover:text-neutral-900 transition">Lokasi & Kebijakan</a>
       </nav>
 
-      <div class="flex items-center gap-3">
-        <a href="#kamar-cottage" class="bg-ubud-green text-white text-xs sm:text-sm font-medium px-5 py-2.5 rounded-lg transition">
+      <!-- Tombol CTA & Tombol Hamburger Mobile -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <a href="#kamar-cottage" class="bg-ubud-green text-white text-xs sm:text-sm font-medium px-4 sm:px-5 py-2.5 rounded-lg transition">
           Book Now
         </a>
+
+        <button 
+          id="mobileMenuBtn"
+          type="button"
+          onclick="toggleMobileMenu()"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+          class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-neutral-200 text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900 transition"
+        >
+          <!-- Ikon Hamburger -->
+          <svg id="hamburgerIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <!-- Ikon Tutup -->
+          <svg id="closeMenuIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
       </div>
 
     </div>
+
+    <!-- Panel Menu Navigasi Mobile -->
+    <nav id="mobileMenu" class="hidden lg:hidden bg-white border-t border-neutral-200 px-4 sm:px-6 py-4 shadow-sm">
+      <div class="flex flex-col space-y-1 text-sm font-medium text-neutral-700">
+        <a href="#beranda" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-lg hover:bg-soft-warm hover:text-neutral-900 transition">Beranda</a>
+        <a href="#kamar-cottage" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-lg hover:bg-soft-warm hover:text-neutral-900 transition">Kamar & Cottage</a>
+        <a href="#dining" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-lg hover:bg-soft-warm hover:text-neutral-900 transition">Dining</a>
+        <a href="#wedding-meeting" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-lg hover:bg-soft-warm hover:text-neutral-900 transition">Wedding & Meeting</a>
+        <a href="#fasilitas" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-lg hover:bg-soft-warm hover:text-neutral-900 transition">Fasilitas</a>
+        <a href="#lokasi-kebijakan" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-lg hover:bg-soft-warm hover:text-neutral-900 transition">Lokasi & Kebijakan</a>
+      </div>
+    </nav>
   </header>
 
   <!-- HERO SECTION MINIMALIS DENGAN 1 BINGKAI FOTO BESAR -->
@@ -103,7 +142,7 @@
         </span>
 
         <h1 class="text-3xl sm:text-4xl lg:text-5xl font-semibold text-neutral-900 tracking-tight leading-tight">
-          Ubud Hotel And Cottages Malang
+          Ubud Hotel & Cottages Malang
         </h1>
 
         <p class="text-sm sm:text-base text-neutral-600 leading-relaxed">
@@ -136,7 +175,7 @@
           />
           <div class="placeholder-view hidden absolute inset-0 bg-placeholder-cream flex flex-col items-center justify-center p-6 text-center"></div>
 
-          <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm text-neutral-900 text-xs font-medium px-3 py-1.5 rounded-full border border-neutral-200/80 shadow-2xs">
+          <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm text-neutral-900 text-xs font-medium px-3 py-1.5 rounded-full border border-neutral-200/80 shadow-sm">
             Foto: 18 Okt 2026
           </div>
         </div>
@@ -147,27 +186,28 @@
     <!-- BAR CEK KETERSEDIAAN KAMAR -->
     <div class="mt-10 bg-soft-warm rounded-2xl border border-neutral-200 p-4 sm:p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
       <div>
-        <label class="text-xs font-medium text-neutral-500 block mb-1.5">Check-In</label>
-        <input type="date" value="2026-11-14" class="w-full bg-white px-3.5 py-2.5 rounded-lg border border-neutral-300 text-sm text-neutral-800 focus:outline-none focus:border-neutral-900" />
+        <label for="checkInDate" class="text-xs font-medium text-neutral-500 block mb-1.5">Check-In</label>
+        <input id="checkInDate" type="date" onchange="handleCheckInChange()" class="w-full bg-white px-3.5 py-2.5 rounded-lg border border-neutral-300 text-sm text-neutral-800 focus:outline-none focus:border-neutral-900" />
       </div>
       <div>
-        <label class="text-xs font-medium text-neutral-500 block mb-1.5">Check-Out</label>
-        <input type="date" value="2026-11-15" class="w-full bg-white px-3.5 py-2.5 rounded-lg border border-neutral-300 text-sm text-neutral-800 focus:outline-none focus:border-neutral-900" />
+        <label for="checkOutDate" class="text-xs font-medium text-neutral-500 block mb-1.5">Check-Out</label>
+        <input id="checkOutDate" type="date" onchange="handleCheckOutChange()" class="w-full bg-white px-3.5 py-2.5 rounded-lg border border-neutral-300 text-sm text-neutral-800 focus:outline-none focus:border-neutral-900" />
       </div>
       <div>
-        <label class="text-xs font-medium text-neutral-500 block mb-1.5">Kategori Bangunan</label>
+        <label for="selectBuildingFilter" class="text-xs font-medium text-neutral-500 block mb-1.5">Kategori Bangunan</label>
         <select id="selectBuildingFilter" onchange="setBuildingFilter(this.value)" class="w-full bg-white px-3.5 py-2.5 rounded-lg border border-neutral-300 text-sm text-neutral-800 focus:outline-none focus:border-neutral-900">
           <option value="all">Semua Tipe (13)</option>
-          <option value="Gedung Hotel">Gedung Hotel (7)</option>
-          <option value="Private Cottage">Private Cottage & Family (6)</option>
+          <option value="Gedung Hotel">Gedung Hotel (8)</option>
+          <option value="Private Cottage">Private Cottage & Family (5)</option>
         </select>
       </div>
       <div>
-        <label class="text-xs font-medium text-neutral-500 block mb-1.5">Kapasitas Tamu</label>
-        <select class="w-full bg-white px-3.5 py-2.5 rounded-lg border border-neutral-300 text-sm text-neutral-800 focus:outline-none focus:border-neutral-900">
-          <option>2 Dewasa</option>
-          <option>4 Dewasa (Keluarga)</option>
-          <option>6 Dewasa (Villa)</option>
+        <label for="selectGuestFilter" class="text-xs font-medium text-neutral-500 block mb-1.5">Kapasitas Tamu</label>
+        <select id="selectGuestFilter" onchange="setGuestFilter(this.value)" class="w-full bg-white px-3.5 py-2.5 rounded-lg border border-neutral-300 text-sm text-neutral-800 focus:outline-none focus:border-neutral-900">
+          <option value="0" selected>Semua Kapasitas</option>
+          <option value="2">2 Dewasa</option>
+          <option value="4">4 Dewasa (Keluarga)</option>
+          <option value="6">6 Dewasa (Villa)</option>
         </select>
       </div>
       <div>
@@ -176,6 +216,9 @@
         </a>
       </div>
     </div>
+    <p id="stayDurationSummary" class="mt-2.5 text-xs text-neutral-500 text-right">
+      Durasi menginap: 1 malam (estimasi harga otomatis menyesuaikan tanggal pilihan Anda)
+    </p>
   </section>
 
   <!-- KATALOG 13 KAMAR & COTTAGE (3 KOLOM RINGKAS & BERSIH) -->
@@ -193,16 +236,31 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <button onclick="setBuildingFilter('all')" id="filterBtn-all" class="px-4 py-2 rounded-lg text-xs font-medium bg-ubud-green text-white transition">
+          <button type="button" onclick="setBuildingFilter('all')" id="filterBtn-all" class="px-4 py-2 rounded-lg text-xs font-medium bg-ubud-green text-white transition">
             Semua (13)
           </button>
-          <button onclick="setBuildingFilter('Gedung Hotel')" id="filterBtn-gedung" class="px-4 py-2 rounded-lg text-xs font-medium bg-white text-neutral-700 border border-neutral-300 hover:border-neutral-900 transition">
-            Gedung Hotel (7)
+          <button type="button" onclick="setBuildingFilter('Gedung Hotel')" id="filterBtn-gedung" class="px-4 py-2 rounded-lg text-xs font-medium bg-white text-neutral-700 border border-neutral-300 hover:border-neutral-900 transition">
+            Gedung Hotel (8)
           </button>
-          <button onclick="setBuildingFilter('Private Cottage')" id="filterBtn-cottage" class="px-4 py-2 rounded-lg text-xs font-medium bg-white text-neutral-700 border border-neutral-300 hover:border-neutral-900 transition">
-            Private Cottage & Family (6)
+          <button type="button" onclick="setBuildingFilter('Private Cottage')" id="filterBtn-cottage" class="px-4 py-2 rounded-lg text-xs font-medium bg-white text-neutral-700 border border-neutral-300 hover:border-neutral-900 transition">
+            Private Cottage & Family (5)
           </button>
         </div>
+      </div>
+
+      <!-- INDIKATOR JUMLAH HASIL & RESET FILTER -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <p id="roomFilterStatus" class="text-xs sm:text-sm text-neutral-600">
+          Menampilkan 13 dari 13 tipe kamar & villa
+        </p>
+        <button
+          id="resetFilterInlineBtn"
+          type="button"
+          onclick="resetFilters()"
+          class="hidden px-3.5 py-1.5 rounded-lg border border-neutral-300 bg-white hover:border-neutral-900 text-xs font-medium text-neutral-700 hover:text-neutral-900 transition"
+        >
+          Reset Filter
+        </button>
       </div>
 
       <!-- GRID 3 KOLOM KARTU KAMAR -->
@@ -211,79 +269,190 @@
     </div>
   </section>
 
-  <!-- SECTION DINING DAN WEDDING & MEETING (2 KOLOM BERSIH) -->
+  <!-- SECTION DINING (1 KARTU HORIZONTAL ELEGAN GRID 12 KOLOM) -->
   <section id="dining" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full scroll-mt-20">
-    <div id="wedding-meeting" class="grid grid-cols-1 md:grid-cols-2 gap-8 scroll-mt-24">
-      
-      <!-- Kartu 1: Dining -->
-      <div class="bg-white rounded-2xl border border-neutral-200 overflow-hidden flex flex-col justify-between">
-        <div>
-          <div class="relative h-64 bg-placeholder-cream">
-            <img 
-              src="images/lalangwani-resto.png" 
-              alt="Lalangwani Restaurant & Bale Agung" 
-              class="w-full h-full object-cover"
-              onerror="showMinimalPlaceholder(this, 'images/lalangwani-resto.png', 'Lalangwani Restaurant & Bale Agung')"
-            />
-            <div class="placeholder-view hidden absolute inset-0 bg-placeholder-cream flex flex-col items-center justify-center p-6 text-center"></div>
-            <div class="absolute top-3.5 left-3.5 bg-white/90 backdrop-blur-sm text-neutral-900 text-xs font-medium px-3 py-1 rounded-full border border-neutral-200/80">
-              Foto: 18 Okt 2026
-            </div>
-          </div>
+    <div class="mb-8">
+      <span class="text-xs font-semibold uppercase tracking-widest text-ubud-green block">
+        Kuliner Resort
+      </span>
+      <h2 class="text-2xl sm:text-3xl font-semibold text-neutral-900 tracking-tight mt-1">
+        Dining Experience
+      </h2>
+    </div>
 
-          <div class="p-6 sm:p-7">
-            <span class="text-xs font-semibold uppercase tracking-widest text-ubud-green">Dining</span>
-            <h3 class="text-xl font-semibold text-neutral-900 mt-1">Lalangwani Restaurant & Bale Agung</h3>
-            <p class="text-sm text-neutral-600 mt-2.5 leading-relaxed">
-              Restoran bernuansa alam di tepi sungai yang menyajikan hidangan khas Bali dan Nusantara. Melayani sarapan prasmanan bagi tamu menginap serta terbuka untuk pengunjung umum.
-            </p>
-          </div>
-        </div>
-
-        <div class="px-6 sm:px-7 pb-6 pt-3 border-t border-neutral-100 flex items-center justify-between text-xs text-neutral-500">
-          <span>Area Tepi Sungai & Bar Kolam</span>
-          <span class="font-medium text-neutral-900">Buka Setiap Hari</span>
+    <div class="bg-white rounded-2xl border border-neutral-200 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+      <!-- Foto 5 Kolom -->
+      <div class="lg:col-span-5 relative min-h-[260px] lg:min-h-full bg-placeholder-cream">
+        <img 
+          src="images/lalangwani-resto.png" 
+          alt="Lalangwani Restaurant & Bale Agung" 
+          class="w-full h-full object-cover"
+          onerror="showMinimalPlaceholder(this, 'images/lalangwani-resto.png', 'Lalangwani Restaurant & Bale Agung')"
+        />
+        <div class="placeholder-view hidden absolute inset-0 bg-placeholder-cream flex flex-col items-center justify-center p-6 text-center"></div>
+        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm text-neutral-900 text-xs font-medium px-3 py-1 rounded-full border border-neutral-200/80 shadow-sm">
+          Foto: 18 Okt 2026
         </div>
       </div>
 
-      <!-- Kartu 2: Wedding & Meeting -->
-      <div class="bg-white rounded-2xl border border-neutral-200 overflow-hidden flex flex-col justify-between">
-        <div>
-          <div class="relative h-64 bg-placeholder-cream">
-            <img 
-              src="images/wedding-meeting.png" 
-              alt="Wedding & Meeting Packages" 
-              class="w-full h-full object-cover"
-              onerror="showMinimalPlaceholder(this, 'images/wedding-meeting.png', 'Wedding & Meeting Venue')"
-            />
-            <div class="placeholder-view hidden absolute inset-0 bg-placeholder-cream flex flex-col items-center justify-center p-6 text-center"></div>
-            <div class="absolute top-3.5 left-3.5 bg-white/90 backdrop-blur-sm text-neutral-900 text-xs font-medium px-3 py-1 rounded-full border border-neutral-200/80">
-              Foto: 15 Okt 2026
+      <!-- Teks 7 Kolom -->
+      <div class="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6">
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-widest text-ubud-green bg-soft-warm border border-neutral-200 px-3 py-1 rounded-md">
+              Dining
+            </span>
+            <span class="text-xs font-medium text-neutral-600 bg-neutral-100 px-3 py-1 rounded-md">
+              Terbuka untuk Tamu Umum
+            </span>
+          </div>
+
+          <h3 class="text-2xl font-semibold text-neutral-900 tracking-tight">
+            Lalangwani Restaurant & Bale Agung
+          </h3>
+
+          <p class="text-sm sm:text-base text-neutral-600 leading-relaxed">
+            Restoran bernuansa alam di tepi sungai yang menyajikan hidangan khas Bali dan Nusantara. Melayani sarapan prasmanan bagi tamu menginap serta terbuka untuk pengunjung umum yang ingin bersantap santai bersama keluarga maupun kolega.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+            <div class="bg-soft-warm border border-neutral-200 rounded-xl px-4 py-3">
+              <span class="text-[11px] text-neutral-500 block">Lokasi & Suasana</span>
+              <span class="text-xs sm:text-sm font-medium text-neutral-900 mt-0.5 block">Area Tepi Sungai & Bar Kolam</span>
+            </div>
+            <div class="bg-soft-warm border border-neutral-200 rounded-xl px-4 py-3">
+              <span class="text-[11px] text-neutral-500 block">Jam Layanan</span>
+              <span class="text-xs sm:text-sm font-medium text-neutral-900 mt-0.5 block">Buka Setiap Hari</span>
             </div>
           </div>
+        </div>
 
-          <div class="p-6 sm:p-7">
-            <span class="text-xs font-semibold uppercase tracking-widest text-ubud-green">Events</span>
-            <h3 class="text-xl font-semibold text-neutral-900 mt-1">Wedding & Meeting Venue</h3>
-            <p class="text-sm text-neutral-600 mt-2.5 leading-relaxed">
-              Ruang pertemuan dan area taman terbuka bergaya Bali untuk acara pernikahan, pertemuan bisnis, konferensi, maupun kumpul keluarga lengkap dengan fasilitas proyektor dan katering.
-            </p>
+        <div class="pt-5 border-t border-neutral-200 flex flex-wrap items-center justify-between gap-4">
+          <span class="text-xs text-neutral-500">
+            Tersedia layanan sarapan prasmanan, makan siang, dan makan malam
+          </span>
+          <a 
+            href="https://wa.me/6281133382287?text=Halo%20Ubud%20Hotel%20%26%20Cottages%20Malang%2C%20saya%20ingin%20melakukan%20reservasi%20meja%20di%20Lalangwani%20Restaurant%20%26%20Bale%20Agung." 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            class="bg-ubud-green text-white text-xs sm:text-sm font-medium px-5 py-2.5 rounded-lg transition"
+          >
+            Reservasi Meja via WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION WEDDING & MEETING PACKAGES (2 TAB INTERAKTIF) -->
+  <section id="wedding-meeting" class="py-16 bg-soft-warm border-y border-neutral-200 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Header & Tombol Tab -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-ubud-green block">
+            Events & Packages
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-semibold text-neutral-900 tracking-tight mt-1">
+            Wedding & Meeting Packages
+          </h2>
+          <p id="eventSectionSubtitle" class="text-sm text-neutral-600 mt-1.5">
+            The Heart of Ubud, The Beginning of Forever
+          </p>
+        </div>
+
+        <div class="inline-flex flex-wrap items-center gap-2 bg-white p-1.5 rounded-xl border border-neutral-200 self-start md:self-auto">
+          <button
+            id="eventTab-wedding"
+            type="button"
+            onclick="setEventTab('wedding')"
+            class="px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-ubud-green text-white transition"
+          >
+            Wedding Packages (4)
+          </button>
+          <button
+            id="eventTab-meeting"
+            type="button"
+            onclick="setEventTab('meeting')"
+            class="px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-transparent text-neutral-700 hover:text-neutral-900 transition"
+          >
+            Meeting in Style (3)
+          </button>
+        </div>
+      </div>
+
+      <!-- KONTEN TAB 1: WEDDING PACKAGES -->
+      <div id="eventPanel-wedding" class="space-y-8">
+        
+        <!-- Box Fasilitas All-Inclusive Wedding -->
+        <div class="bg-white rounded-2xl border border-neutral-200 p-6 sm:p-7">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-neutral-200">
+            <div>
+              <h3 class="text-base sm:text-lg font-semibold text-neutral-900">
+                Fasilitas All-Inclusive (Termasuk di Semua Paket Wedding)
+              </h3>
+              <p class="text-xs text-neutral-500 mt-0.5">
+                Seluruh paket pernikahan poolside telah mencakup fasilitas inti dan protokol kebersihan standar resort
+              </p>
+            </div>
+            <span class="self-start sm:self-center text-xs font-medium text-ubud-green bg-soft-warm border border-neutral-200 px-3 py-1 rounded-full">
+              CHSE Certified Venue
+            </span>
+          </div>
+
+          <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm text-neutral-700">
+            <div class="flex items-start gap-2.5 bg-soft-warm rounded-xl p-3 border border-neutral-200/70">
+              <span class="w-1.5 h-1.5 rounded-full bg-ubud-green mt-1.5 shrink-0"></span>
+              <span>Exclusive Decoration (ukuran dekorasi menyesuaikan masing-masing paket)</span>
+            </div>
+            <div class="flex items-start gap-2.5 bg-soft-warm rounded-xl p-3 border border-neutral-200/70">
+              <span class="w-1.5 h-1.5 rounded-full bg-ubud-green mt-1.5 shrink-0"></span>
+              <span>Venue at Poolside (4 jam penggunaan)</span>
+            </div>
+            <div class="flex items-start gap-2.5 bg-soft-warm rounded-xl p-3 border border-neutral-200/70">
+              <span class="w-1.5 h-1.5 rounded-full bg-ubud-green mt-1.5 shrink-0"></span>
+              <span>Standard Sound System</span>
+            </div>
+            <div class="flex items-start gap-2.5 bg-soft-warm rounded-xl p-3 border border-neutral-200/70">
+              <span class="w-1.5 h-1.5 rounded-full bg-ubud-green mt-1.5 shrink-0"></span>
+              <span>Venue Photo Pre-Wedding</span>
+            </div>
+            <div class="flex items-start gap-2.5 bg-soft-warm rounded-xl p-3 border border-neutral-200/70">
+              <span class="w-1.5 h-1.5 rounded-full bg-ubud-green mt-1.5 shrink-0"></span>
+              <span>MC</span>
+            </div>
+            <div class="flex items-start gap-2.5 bg-soft-warm rounded-xl p-3 border border-neutral-200/70">
+              <span class="w-1.5 h-1.5 rounded-full bg-ubud-green mt-1.5 shrink-0"></span>
+              <span>Free Make Up Room</span>
+            </div>
+            <div class="flex items-start gap-2.5 bg-soft-warm rounded-xl p-3 border border-neutral-200/70">
+              <span class="w-1.5 h-1.5 rounded-full bg-ubud-green mt-1.5 shrink-0"></span>
+              <span>Free Honeymoon Room</span>
+            </div>
+            <div class="flex items-start gap-2.5 bg-soft-warm rounded-xl p-3 border border-neutral-200/70">
+              <span class="w-1.5 h-1.5 rounded-full bg-ubud-green mt-1.5 shrink-0"></span>
+              <span>Standard Hygiene Protocol (CHSE Certified)</span>
+            </div>
           </div>
         </div>
 
-        <div class="px-6 sm:px-7 pb-6 pt-3 border-t border-neutral-100 flex items-center justify-between text-xs text-neutral-500">
-          <span>Ruang Konferensi & Taman Outdoor</span>
-          <a href="https://wa.me/6281133382287" target="_blank" rel="noopener noreferrer" class="font-semibold text-ubud-green hover:underline">
-            Reservasi via WhatsApp
-          </a>
-        </div>
+        <!-- Grid 2x2: 4 Kartu Paket Wedding -->
+        <div id="weddingPackagesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-7"></div>
+
+      </div>
+
+      <!-- KONTEN TAB 2: MEETING IN STYLE -->
+      <div id="eventPanel-meeting" class="hidden">
+        <!-- Grid 3 Kolom: 3 Kartu Paket Meeting -->
+        <div id="meetingPackagesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-7"></div>
       </div>
 
     </div>
   </section>
 
   <!-- SECTION FASILITAS (TATA LETAK BERSIH) -->
-  <section id="fasilitas" class="py-16 bg-soft-warm border-t border-neutral-200 scroll-mt-20">
+  <section id="fasilitas" class="py-16 bg-white scroll-mt-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
@@ -296,13 +465,13 @@
           </h2>
         </div>
 
-        <div class="bg-white border border-neutral-200 rounded-xl px-4 py-2.5 text-xs text-neutral-700">
+        <div class="bg-soft-warm border border-neutral-200 rounded-xl px-4 py-2.5 text-xs text-neutral-700">
           <span class="font-semibold text-neutral-900">Jam Buka Kolam Renang:</span> 07.00 – 18.00 WIB
         </div>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="bg-white p-6 rounded-2xl border border-neutral-200">
+        <div class="bg-soft-warm p-6 rounded-2xl border border-neutral-200">
           <h3 class="text-sm font-semibold text-neutral-900 mb-3">Kolam Renang & Rekreasi</h3>
           <ul class="space-y-2 text-xs text-neutral-600">
             <li>Kolam renang outdoor dewasa</li>
@@ -312,7 +481,7 @@
           </ul>
         </div>
 
-        <div class="bg-white p-6 rounded-2xl border border-neutral-200">
+        <div class="bg-soft-warm p-6 rounded-2xl border border-neutral-200">
           <h3 class="text-sm font-semibold text-neutral-900 mb-3">Layanan Resepsionis</h3>
           <ul class="space-y-2 text-xs text-neutral-600">
             <li>Resepsionis & keamanan 24 jam</li>
@@ -322,7 +491,7 @@
           </ul>
         </div>
 
-        <div class="bg-white p-6 rounded-2xl border border-neutral-200">
+        <div class="bg-soft-warm p-6 rounded-2xl border border-neutral-200">
           <h3 class="text-sm font-semibold text-neutral-900 mb-3">Kuliner & Keluarga</h3>
           <ul class="space-y-2 text-xs text-neutral-600">
             <li>Lalangwani Restaurant & kafe</li>
@@ -332,7 +501,7 @@
           </ul>
         </div>
 
-        <div class="bg-white p-6 rounded-2xl border border-neutral-200">
+        <div class="bg-soft-warm p-6 rounded-2xl border border-neutral-200">
           <h3 class="text-sm font-semibold text-neutral-900 mb-3">Konektivitas & Parkir</h3>
           <ul class="space-y-2 text-xs text-neutral-600">
             <li>Wi-Fi gratis di kamar & area umum</li>
@@ -347,8 +516,8 @@
   </section>
 
   <!-- SECTION LOKASI & KEBIJAKAN (TABEL MINIMALIS) -->
-  <section id="lokasi-kebijakan" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full scroll-mt-20">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+  <section id="lokasi-kebijakan" class="py-16 bg-soft-warm border-t border-neutral-200 w-full scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
       
       <!-- Tabel Lokasi Terdekat (6 cols) -->
       <div class="lg:col-span-6">
@@ -470,15 +639,27 @@
   </footer>
 
   <!-- MODAL POP-UP DETAIL KAMAR BERSIH -->
-  <div id="roomDetailModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+  <div 
+    id="roomDetailModal" 
+    onclick="handleModalBackdropClick(event)"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
+  >
     <div class="bg-white rounded-2xl max-w-3xl w-full overflow-hidden shadow-xl border border-neutral-200 max-h-[90vh] overflow-y-auto">
       
-      <div class="px-6 py-4 border-b border-neutral-200 flex items-center justify-between">
+      <div class="px-6 py-4 border-b border-neutral-200 flex items-center justify-between sticky top-0 bg-white z-10">
         <div>
           <span id="modalCategory" class="text-xs font-medium text-ubud-green block"></span>
           <h3 id="modalTitle" class="text-lg font-semibold text-neutral-900"></h3>
         </div>
-        <button onclick="closeDetailModal()" class="w-8 h-8 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 flex items-center justify-center text-sm font-medium transition">
+        <button 
+          type="button"
+          onclick="closeDetailModal()" 
+          aria-label="Tutup detail kamar"
+          class="w-8 h-8 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 flex items-center justify-center text-sm font-medium transition"
+        >
           &#10005;
         </button>
       </div>
@@ -491,7 +672,7 @@
             <img id="modalPhoto" src="" alt="Foto Kamar" class="w-full h-full object-cover" />
             <div id="modalPlaceholder" class="placeholder-view hidden absolute inset-0 bg-placeholder-cream flex flex-col items-center justify-center p-4 text-center"></div>
 
-            <div class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-neutral-900 text-xs font-medium px-2.5 py-1 rounded-full border border-neutral-200/80">
+            <div class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-neutral-900 text-xs font-medium px-2.5 py-1 rounded-full border border-neutral-200/80 shadow-sm">
               <span id="modalPhotoDate"></span>
             </div>
           </div>
@@ -504,6 +685,31 @@
           <div class="space-y-4">
             <p id="modalDesc" class="text-xs sm:text-sm text-neutral-600 leading-relaxed"></p>
 
+            <!-- Toggle Pilihan Paket Menginap (Tanpa Sarapan vs Termasuk Sarapan) -->
+            <div>
+              <span class="text-xs font-medium text-neutral-500 block mb-2">Pilihan Paket Menginap</span>
+              <div class="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  id="modalPkgRoomOnlyBtn"
+                  onclick="setModalPackage('roomOnly')"
+                  class="px-3 py-2.5 rounded-xl border text-left transition bg-ubud-green text-white border-ubud-green"
+                >
+                  <span class="text-xs font-semibold block">Tanpa Sarapan</span>
+                  <span id="modalPkgRoomOnlyPrice" class="text-[11px] opacity-90 block mt-0.5"></span>
+                </button>
+                <button
+                  type="button"
+                  id="modalPkgBreakfastBtn"
+                  onclick="setModalPackage('breakfast')"
+                  class="px-3 py-2.5 rounded-xl border text-left transition bg-neutral-50 text-neutral-700 border-neutral-200 hover:border-neutral-400"
+                >
+                  <span class="text-xs font-semibold block">Termasuk Sarapan</span>
+                  <span id="modalPkgBreakfastPrice" class="text-[11px] opacity-80 block mt-0.5"></span>
+                </button>
+              </div>
+            </div>
+
             <div id="modalSpecRows" class="divide-y divide-neutral-200 border-y border-neutral-200 text-xs"></div>
 
             <div>
@@ -512,12 +718,19 @@
             </div>
           </div>
 
-          <div class="pt-4 mt-4 border-t border-neutral-200 flex items-center justify-between">
+          <div class="pt-4 mt-4 border-t border-neutral-200 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <span class="text-xs text-neutral-500 block">Mulai dari</span>
+              <span id="modalPriceLabel" class="text-xs text-neutral-500 block">Estimasi 1 malam (Tanpa Sarapan)</span>
               <span id="modalPrice" class="text-lg font-semibold text-neutral-900"></span>
+              <span id="modalUnitRateNote" class="text-[11px] text-neutral-500 block"></span>
             </div>
-            <a id="modalBookBtn" href="https://wa.me/6281133382287" target="_blank" rel="noopener noreferrer" class="bg-ubud-green text-white text-xs font-medium px-5 py-2.5 rounded-lg transition">
+            <a 
+              id="modalBookBtn" 
+              href="https://wa.me/6281133382287" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              class="bg-ubud-green text-white text-xs font-medium px-5 py-2.5 rounded-lg transition"
+            >
               Pesan Kamar Ini
             </a>
           </div>
@@ -528,13 +741,14 @@
     </div>
   </div>
 
-  <!-- SCRIPT DATA 13 KAMAR & INTERAKSI -->
+  <!-- SCRIPT DATA LENGKAP 13 KAMAR, WEDDING & MEETING PACKAGES, DAN INTERAKSI -->
   <script>
     const ROOM_DATA = [
       {
         id: 'standar-klasik',
         name: 'Standar Klasik',
         category: 'Gedung Hotel',
+        maxGuests: 2,
         size: '18 m²',
         bed: '1 Double / 2 Single',
         bath: 'Shower Indoor',
@@ -556,6 +770,7 @@
         id: 'superior-klasik',
         name: 'Superior Klasik',
         category: 'Gedung Hotel',
+        maxGuests: 2,
         size: '20 m²',
         bed: '1 Double / 2 Single',
         bath: 'Shower Indoor',
@@ -577,6 +792,7 @@
         id: 'deluxe-klasik',
         name: 'Deluxe Klasik',
         category: 'Gedung Hotel',
+        maxGuests: 2,
         size: '25 m²',
         bed: '1 Double / 2 Single',
         bath: 'Shower Air Panas',
@@ -598,6 +814,7 @@
         id: 'superior',
         name: 'Superior',
         category: 'Gedung Hotel',
+        maxGuests: 2,
         size: '20 m²',
         bed: '1 Double / 2 Single',
         bath: 'Shower Air Panas',
@@ -619,6 +836,7 @@
         id: 'deluxe',
         name: 'Deluxe',
         category: 'Gedung Hotel',
+        maxGuests: 2,
         size: '25 m²',
         bed: '1 Double / 2 Single',
         bath: 'Shower Air Panas',
@@ -640,6 +858,7 @@
         id: 'junior-suite-classic',
         name: 'Junior Suite Classic',
         category: 'Gedung Hotel',
+        maxGuests: 2,
         size: '40 m²',
         bed: '1 King Bed',
         bath: 'Bathtub & Shower',
@@ -661,6 +880,7 @@
         id: 'junior-suite',
         name: 'Junior Suite',
         category: 'Gedung Hotel',
+        maxGuests: 2,
         size: '40 m²',
         bed: '1 King Bed',
         bath: 'Bathtub & Shower',
@@ -681,7 +901,8 @@
       {
         id: 'ubud-suite',
         name: 'Ubud Suite',
-        category: 'Private Cottage',
+        category: 'Gedung Hotel',
+        maxGuests: 2,
         size: '45 m²',
         bed: '1 King Bed',
         bath: 'Shower Air Panas',
@@ -703,6 +924,7 @@
         id: 'classic-family-room',
         name: 'Classic Family Room',
         category: 'Private Cottage',
+        maxGuests: 4,
         size: '40 m²',
         bed: '2 King / Queen Bed',
         bath: 'Shower Air Panas',
@@ -724,6 +946,7 @@
         id: 'deluxe-family-room',
         name: 'Deluxe Family Room',
         category: 'Private Cottage',
+        maxGuests: 4,
         size: '42 m²',
         bed: '2 King / Queen Bed',
         bath: 'Shower Air Panas',
@@ -745,6 +968,7 @@
         id: 'junior-suite-cottage',
         name: 'Junior Suite Cottage',
         category: 'Private Cottage',
+        maxGuests: 2,
         size: '42 m²',
         bed: '1 King Bed Kanopi',
         bath: 'Semi-Outdoor & Bathtub',
@@ -766,6 +990,7 @@
         id: 'pondok-keluarga',
         name: 'Pondok Keluarga',
         category: 'Private Cottage',
+        maxGuests: 4,
         size: '58 m²',
         bed: '2 King Bed (4 Tamu)',
         bath: 'Shower Air Panas',
@@ -787,6 +1012,7 @@
         id: 'ubud-residence-villa',
         name: 'Ubud Residence Villa',
         category: 'Private Cottage',
+        maxGuests: 6,
         size: '78 m²',
         bed: '2 King Bed (6 Tamu)',
         bath: 'Bathtub & Shower',
@@ -806,10 +1032,311 @@
       }
     ];
 
-    let selectedBuildingCategory = 'all';
-    let currentModalRoomId = null;
+    const WEDDING_PACKAGES = [
+      {
+        id: 'intimate-poolside-wedding',
+        name: 'Intimate Poolside Wedding',
+        badge: '50 Pax',
+        price: 'Rp 15.000.000',
+        image: 'images/wedding-1.png',
+        inclusions: [
+          'Buffet Prasmanan & Food Stall untuk 50 Tamu',
+          'Exclusive Poolside Decoration (Ukuran Standard Intimate)',
+          'Venue Poolside 4 Jam & Standard Sound System',
+          'MC, Venue Photo Pre-Wedding, Free Make Up Room & Honeymoon Room'
+        ]
+      },
+      {
+        id: 'ubud-silver-wedding',
+        name: 'Ubud Silver Wedding',
+        badge: '100 Pax',
+        price: 'Rp 25.000.000',
+        image: 'images/wedding-2.png',
+        inclusions: [
+          'Buffet Prasmanan & 2 Gubukan / Food Stall untuk 100 Tamu',
+          'Exclusive Poolside Decoration (Ukuran Silver)',
+          'Venue Poolside 4 Jam & Standard Sound System',
+          'MC, Venue Photo Pre-Wedding, Free Make Up Room & Honeymoon Room'
+        ]
+      },
+      {
+        id: 'ubud-gold-wedding',
+        name: 'Ubud Gold Wedding',
+        badge: '150 Pax',
+        price: 'Rp 35.000.000',
+        image: 'images/wedding-3.png',
+        inclusions: [
+          'Buffet Prasmanan & 3 Gubukan / Food Stall untuk 150 Tamu',
+          'Exclusive Poolside Decoration (Ukuran Gold + Gazebo Bunga)',
+          'Venue Poolside 4 Jam & Standard Sound System',
+          'MC, Venue Photo Pre-Wedding, Free Make Up Room & Honeymoon Room'
+        ]
+      },
+      {
+        id: 'royal-ubud-platinum-wedding',
+        name: 'Royal Ubud Platinum Wedding',
+        badge: '200 Pax',
+        price: 'Rp 45.000.000',
+        image: 'images/wedding-4.png',
+        inclusions: [
+          'Buffet Prasmanan & 4 Gubukan / Food Stall untuk 200 Tamu',
+          'Exclusive Poolside Decoration (Ukuran Platinum Full Floral)',
+          'Venue Poolside 4 Jam & Standard Sound System',
+          'MC, Venue Photo Pre-Wedding, Free Make Up Room & Honeymoon Room'
+        ]
+      }
+    ];
 
-    // Placeholder minimalis krem lembut dengan ikon kamera tipis dan nama file
+    const MEETING_PACKAGES = [
+      {
+        id: 'half-day-meeting',
+        name: 'Half Day Meeting',
+        badge: 'Min. 20 Pax',
+        image: 'images/meeting-1.png',
+        waPriceSummary: 'Rp 175.000 / pax (Min. 20 Pax)',
+        priceLines: [
+          { amount: 'Rp 175.000', note: '/ pax (Minimal 20 orang)' }
+        ],
+        inclusions: [
+          'Penggunaan ruang meeting hingga 4 jam',
+          '1x Coffee Break & 1x Makan Siang / Makan Malam',
+          'LCD Proyektor, layar, flipchart & standard sound system',
+          'Meeting kit (notepad, pensil, air mineral) & Free Wi-Fi'
+        ]
+      },
+      {
+        id: 'full-day-meeting',
+        name: 'Full Day Meeting',
+        badge: 'Min. 20 Pax',
+        image: 'images/meeting-2.png',
+        waPriceSummary: 'Rp 250.000 / pax (Min. 20 Pax)',
+        priceLines: [
+          { amount: 'Rp 250.000', note: '/ pax (Minimal 20 orang)' }
+        ],
+        inclusions: [
+          'Penggunaan ruang meeting hingga 8 jam',
+          '2x Coffee Break & 1x Makan Siang / Makan Malam',
+          'LCD Proyektor, layar, flipchart & standard sound system',
+          'Meeting kit (notepad, pensil, air mineral) & Free Wi-Fi'
+        ]
+      },
+      {
+        id: 'fullboard-residential-meeting',
+        name: 'Fullboard Residential Meeting',
+        badge: 'Termasuk Menginap',
+        image: 'images/meeting-3.png',
+        waPriceSummary: 'Rp 550.000 / pax Twin Share',
+        priceLines: [
+          { amount: 'Rp 550.000', note: '/ pax (Twin Share)' },
+          { amount: 'Rp 750.000', note: '/ pax (Single Occupancy)' }
+        ],
+        inclusions: [
+          'Menginap 1 malam di Ubud Hotel & Cottages Malang',
+          'Penggunaan ruang meeting hingga 12 jam + fasilitas lengkap',
+          '2x Coffee Break, 1x Sarapan, 1x Makan Siang & 1x Makan Malam',
+          'Meeting kit lengkap, standard sound system & Free Wi-Fi'
+        ]
+      }
+    ];
+
+    let selectedBuildingCategory = 'all';
+    let selectedGuestCapacity = 0;
+    let currentModalRoomId = null;
+    let currentModalPackage = 'roomOnly';
+
+    // =============================
+    // MENU MOBILE HAMBURGER
+    // =============================
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const btn = document.getElementById('mobileMenuBtn');
+      const hamburgerIcon = document.getElementById('hamburgerIcon');
+      const closeMenuIcon = document.getElementById('closeMenuIcon');
+      if (!menu || !btn) return;
+
+      const isHidden = menu.classList.contains('hidden');
+      if (isHidden) {
+        menu.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        if (hamburgerIcon) hamburgerIcon.classList.add('hidden');
+        if (closeMenuIcon) closeMenuIcon.classList.remove('hidden');
+      } else {
+        closeMobileMenu();
+      }
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const btn = document.getElementById('mobileMenuBtn');
+      const hamburgerIcon = document.getElementById('hamburgerIcon');
+      const closeMenuIcon = document.getElementById('closeMenuIcon');
+      if (!menu || !btn) return;
+
+      menu.classList.add('hidden');
+      btn.setAttribute('aria-expanded', 'false');
+      if (hamburgerIcon) hamburgerIcon.classList.remove('hidden');
+      if (closeMenuIcon) closeMenuIcon.classList.add('hidden');
+    }
+
+    // =============================
+    // HELPER TANGGAL & HARGA
+    // =============================
+    function formatToInputDate(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function addDaysToIso(isoStr, days) {
+      if (!isoStr) return '';
+      const [y, m, d] = isoStr.split('-').map(Number);
+      const nextDate = new Date(y, m - 1, d + days);
+      return formatToInputDate(nextDate);
+    }
+
+    function formatToDisplayDate(isoStr) {
+      if (!isoStr) return '-';
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      const [y, m, d] = isoStr.split('-').map(Number);
+      return `${String(d).padStart(2, '0')} ${months[m - 1]} ${y}`;
+    }
+
+    function initDefaultDates() {
+      const checkInEl = document.getElementById('checkInDate');
+      const checkOutEl = document.getElementById('checkOutDate');
+      if (!checkInEl || !checkOutEl) return;
+
+      const today = new Date();
+      const tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
+
+      const todayIso = formatToInputDate(today);
+      const tomorrowIso = formatToInputDate(tomorrow);
+
+      checkInEl.min = todayIso;
+      checkInEl.value = todayIso;
+
+      checkOutEl.min = tomorrowIso;
+      checkOutEl.value = tomorrowIso;
+
+      updateStaySummaryAndLiveLinks();
+    }
+
+    function handleCheckInChange() {
+      const checkInEl = document.getElementById('checkInDate');
+      const checkOutEl = document.getElementById('checkOutDate');
+      if (!checkInEl || !checkOutEl || !checkInEl.value) return;
+
+      const minCheckOut = addDaysToIso(checkInEl.value, 1);
+      checkOutEl.min = minCheckOut;
+
+      if (!checkOutEl.value || checkOutEl.value <= checkInEl.value) {
+        checkOutEl.value = minCheckOut;
+      }
+
+      updateStaySummaryAndLiveLinks();
+    }
+
+    function handleCheckOutChange() {
+      const checkInEl = document.getElementById('checkInDate');
+      const checkOutEl = document.getElementById('checkOutDate');
+      if (!checkInEl || !checkOutEl || !checkInEl.value) return;
+
+      const minCheckOut = addDaysToIso(checkInEl.value, 1);
+      if (!checkOutEl.value || checkOutEl.value <= checkInEl.value) {
+        checkOutEl.value = minCheckOut;
+      }
+
+      updateStaySummaryAndLiveLinks();
+    }
+
+    function getStayNights() {
+      const checkInEl = document.getElementById('checkInDate');
+      const checkOutEl = document.getElementById('checkOutDate');
+      if (!checkInEl || !checkOutEl || !checkInEl.value || !checkOutEl.value) return 1;
+
+      const [inY, inM, inD] = checkInEl.value.split('-').map(Number);
+      const [outY, outM, outD] = checkOutEl.value.split('-').map(Number);
+      const inDate = new Date(inY, inM - 1, inD);
+      const outDate = new Date(outY, outM - 1, outD);
+      const diffDays = Math.round((outDate - inDate) / (1000 * 60 * 60 * 24));
+      return diffDays > 0 ? diffDays : 1;
+    }
+
+    function parseRupiahAmount(priceStr) {
+      if (!priceStr) return 0;
+      const digits = String(priceStr).replace(/[^\d]/g, '');
+      return parseInt(digits, 10) || 0;
+    }
+
+    function formatRupiahAmount(amount) {
+      return 'Rp ' + amount.toLocaleString('id-ID');
+    }
+
+    function updateStaySummaryAndLiveLinks() {
+      const nights = getStayNights();
+      const summaryEl = document.getElementById('stayDurationSummary');
+      if (summaryEl) {
+        summaryEl.textContent = `Durasi menginap: ${nights} malam (estimasi harga dan pesan WhatsApp otomatis menyesuaikan tanggal pilihan Anda)`;
+      }
+
+      renderRoomsGrid();
+
+      if (currentModalRoomId) {
+        updateModalPricingAndLink();
+      }
+    }
+
+    // =============================
+    // LINK WHATSAPP OTOMATIS (PRE-FILLED)
+    // =============================
+    function buildWhatsAppUrl(roomName, packageType = 'roomOnly') {
+      const checkInEl = document.getElementById('checkInDate');
+      const checkOutEl = document.getElementById('checkOutDate');
+      const guestSelect = document.getElementById('selectGuestFilter');
+
+      const checkInFormatted = formatToDisplayDate(checkInEl ? checkInEl.value : '');
+      const checkOutFormatted = formatToDisplayDate(checkOutEl ? checkOutEl.value : '');
+      const nights = getStayNights();
+
+      const matchedRoom = ROOM_DATA.find(r => r.name === roomName);
+      let guestText = '2 Dewasa';
+      if (guestSelect && guestSelect.value !== '0') {
+        guestText = guestSelect.options[guestSelect.selectedIndex].text;
+      } else if (matchedRoom) {
+        guestText = `Maks. ${matchedRoom.maxGuests} Dewasa`;
+      }
+
+      const isBreakfast = packageType === 'breakfast';
+      const packageLabel = isBreakfast ? 'Termasuk Sarapan' : 'Tanpa Sarapan';
+      const rawRateStr = matchedRoom
+        ? (isBreakfast ? matchedRoom.priceBreakfast : matchedRoom.priceRoomOnly)
+        : '';
+      const unitRate = parseRupiahAmount(rawRateStr);
+      const totalEstimate = unitRate > 0 ? formatRupiahAmount(unitRate * nights) : rawRateStr;
+      const unitRateClean = unitRate > 0 ? `${formatRupiahAmount(unitRate)} / malam` : rawRateStr;
+
+      const lines = [
+        'Halo Admin Reservasi Ubud Hotel & Cottages Malang,',
+        'Saya ingin memesan kamar melalui Website Resmi dengan detail berikut:',
+        '',
+        `- Tipe Kamar: ${roomName}${matchedRoom ? ` (${matchedRoom.category})` : ''}`,
+        `- Pilihan Paket: ${packageLabel}`,
+        `- Check-In: ${checkInFormatted}`,
+        `- Check-Out: ${checkOutFormatted} (${nights} malam)`,
+        `- Jumlah Tamu: ${guestText}`,
+        unitRate > 0 ? `- Tarif: ${unitRateClean}` : '',
+        totalEstimate ? `- Estimasi Total (${nights} malam): ${totalEstimate}` : '',
+        '',
+        'Mohon informasi ketersediaan unit dan langkah konfirmasi selanjutnya. Terima kasih.'
+      ].filter((line, idx, arr) => !(line === '' && arr[idx - 1] === ''));
+
+      return `https://wa.me/6281133382287?text=${encodeURIComponent(lines.join('\n'))}`;
+    }
+
+    // =============================
+    // PLACEHOLDER GAMBAR FALLBACK
+    // =============================
     function showMinimalPlaceholder(imgEl, filePath, labelText) {
       imgEl.classList.add('hidden');
       const holder = imgEl.parentElement.querySelector('.placeholder-view');
@@ -825,14 +1352,68 @@
       `;
     }
 
+    // =============================
+    // RENDER & FILTER KATALOG KAMAR
+    // =============================
     function renderRoomsGrid() {
       const container = document.getElementById('roomsGridContainer');
-      const filtered = selectedBuildingCategory === 'all'
-        ? ROOM_DATA
-        : ROOM_DATA.filter(r => r.category === selectedBuildingCategory);
+      const statusEl = document.getElementById('roomFilterStatus');
+      const resetInlineBtn = document.getElementById('resetFilterInlineBtn');
+      if (!container) return;
+
+      const filtered = ROOM_DATA.filter(r => {
+        const matchesCategory = selectedBuildingCategory === 'all' || r.category === selectedBuildingCategory;
+        const matchesGuests = selectedGuestCapacity === 0 || r.maxGuests >= selectedGuestCapacity;
+        return matchesCategory && matchesGuests;
+      });
+
+      const isFiltered = selectedBuildingCategory !== 'all' || selectedGuestCapacity !== 0;
+
+      if (statusEl) {
+        statusEl.textContent = `Menampilkan ${filtered.length} dari ${ROOM_DATA.length} tipe kamar & villa`;
+      }
+      if (resetInlineBtn) {
+        if (isFiltered) {
+          resetInlineBtn.classList.remove('hidden');
+        } else {
+          resetInlineBtn.classList.add('hidden');
+        }
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border border-neutral-200 p-10 text-center space-y-3">
+            <div class="w-11 h-11 rounded-full bg-soft-warm text-neutral-500 mx-auto flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+              </svg>
+            </div>
+            <h3 class="text-base font-semibold text-neutral-900">
+              Tidak ada kamar yang sesuai dengan kombinasi filter
+            </h3>
+            <p class="text-xs sm:text-sm text-neutral-500 max-w-md mx-auto">
+              Kategori bangunan dan kapasitas tamu yang dipilih belum memiliki unit yang cocok. Silakan atur ulang filter untuk melihat seluruh 13 tipe kamar & villa.
+            </p>
+            <div class="pt-2">
+              <button 
+                type="button"
+                onclick="resetFilters()" 
+                class="px-5 py-2.5 rounded-lg bg-ubud-green text-white text-xs font-medium transition"
+              >
+                Reset Filter
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
 
       container.innerHTML = filtered.map(room => {
         const photo = room.photos[room.activeSlide];
+        const safeRoomName = room.name.replace(/'/g, "\\'");
+        const nights = getStayNights();
+        const unitRate = parseRupiahAmount(room.priceRoomOnly);
+        const totalEstimate = formatRupiahAmount(unitRate * nights);
         return `
           <article class="room-card bg-white rounded-2xl border border-neutral-200 overflow-hidden flex flex-col justify-between">
             
@@ -842,12 +1423,12 @@
                 src="${photo.path}" 
                 alt="${room.name}" 
                 class="w-full h-full object-cover"
-                onerror="showMinimalPlaceholder(this, '${photo.path}', '${room.name} — ${photo.label}')"
+                onerror="showMinimalPlaceholder(this, '${photo.path}', '${safeRoomName} — ${photo.label}')"
               />
               <div class="placeholder-view hidden absolute inset-0 bg-placeholder-cream flex flex-col items-center justify-center p-4 text-center"></div>
 
               <!-- Pill Tanggal Foto Minimalis di Pojok Kiri Atas -->
-              <div class="absolute top-3 left-3 z-10 bg-white/90 backdrop-blur-sm text-neutral-900 text-[11px] font-medium px-2.5 py-1 rounded-full border border-neutral-200/80 shadow-2xs">
+              <div class="absolute top-3 left-3 z-10 bg-white/90 backdrop-blur-sm text-neutral-900 text-[11px] font-medium px-2.5 py-1 rounded-full border border-neutral-200/80 shadow-sm">
                 Foto: ${photo.date}
               </div>
 
@@ -857,10 +1438,10 @@
               </div>
 
               <!-- Tombol Geser Foto Kiri & Kanan -->
-              <button onclick="slideRoomPhoto('${room.id}', -1)" class="absolute left-2.5 top-1/2 -translate-y-1/2 z-10 w-7 h-7 rounded-full bg-white/85 hover:bg-white text-neutral-800 flex items-center justify-center text-sm shadow-2xs transition" aria-label="Sebelumnya">
+              <button type="button" onclick="slideRoomPhoto('${room.id}', -1)" class="absolute left-2.5 top-1/2 -translate-y-1/2 z-10 w-7 h-7 rounded-full bg-white/85 hover:bg-white text-neutral-800 flex items-center justify-center text-sm shadow-sm transition" aria-label="Sebelumnya">
                 &#8249;
               </button>
-              <button onclick="slideRoomPhoto('${room.id}', 1)" class="absolute right-2.5 top-1/2 -translate-y-1/2 z-10 w-7 h-7 rounded-full bg-white/85 hover:bg-white text-neutral-800 flex items-center justify-center text-sm shadow-2xs transition" aria-label="Berikutnya">
+              <button type="button" onclick="slideRoomPhoto('${room.id}', 1)" class="absolute right-2.5 top-1/2 -translate-y-1/2 z-10 w-7 h-7 rounded-full bg-white/85 hover:bg-white text-neutral-800 flex items-center justify-center text-sm shadow-sm transition" aria-label="Berikutnya">
                 &#8250;
               </button>
 
@@ -872,10 +1453,15 @@
               </div>
             </div>
 
-            <!-- Bagian Bawah: Nama Kamar, 3 Info Inti Ringkas, Harga & 2 Tombol -->
+            <!-- Bagian Bawah: Nama Kamar, Kapasitas, 3 Info Inti Ringkas, Harga & 2 Tombol -->
             <div class="p-5 flex-1 flex flex-col justify-between space-y-5">
               <div>
-                <h3 class="text-lg font-semibold text-neutral-900">${room.name}</h3>
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="text-lg font-semibold text-neutral-900 leading-snug">${room.name}</h3>
+                  <span class="shrink-0 text-[11px] font-medium text-neutral-600 bg-soft-warm border border-neutral-200 px-2 py-0.5 rounded-md">
+                    Maks. ${room.maxGuests} Dewasa
+                  </span>
+                </div>
 
                 <!-- 3 Informasi Inti Ringkas -->
                 <div class="mt-3 pt-3 border-t border-neutral-100 grid grid-cols-3 gap-2 text-xs">
@@ -896,15 +1482,21 @@
 
               <div class="pt-3 border-t border-neutral-100 flex items-center justify-between gap-2">
                 <div>
-                  <span class="text-[11px] text-neutral-400 block">Mulai dari / malam</span>
-                  <span class="text-base font-semibold text-neutral-900">${room.priceRoomOnly}</span>
+                  <span class="text-[11px] text-neutral-400 block">${nights > 1 ? `${room.priceRoomOnly} × ${nights} malam` : 'Mulai dari / malam'}</span>
+                  <span class="text-base font-semibold text-neutral-900">${nights > 1 ? totalEstimate : room.priceRoomOnly}</span>
                 </div>
 
                 <div class="flex items-center gap-2">
-                  <button onclick="openDetailModal('${room.id}')" class="px-3 py-2 rounded-lg border border-neutral-300 hover:border-neutral-900 text-neutral-700 hover:text-neutral-900 text-xs font-medium transition">
+                  <button type="button" onclick="openDetailModal('${room.id}')" class="px-3 py-2 rounded-lg border border-neutral-300 hover:border-neutral-900 text-neutral-700 hover:text-neutral-900 text-xs font-medium transition">
                     Detail Kamar
                   </button>
-                  <a href="https://wa.me/6281133382287" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-ubud-green text-white text-xs font-medium transition">
+                  <a 
+                    href="${buildWhatsAppUrl(room.name, 'roomOnly')}" 
+                    onclick="this.href = buildWhatsAppUrl('${safeRoomName}', 'roomOnly')"
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    class="px-3.5 py-2 rounded-lg bg-ubud-green text-white text-xs font-medium transition"
+                  >
                     Pesan
                   </a>
                 </div>
@@ -949,17 +1541,279 @@
       renderRoomsGrid();
     }
 
+    function setGuestFilter(guestValue) {
+      selectedGuestCapacity = parseInt(guestValue, 10) || 0;
+      const guestSelect = document.getElementById('selectGuestFilter');
+      if (guestSelect && guestSelect.value !== String(selectedGuestCapacity)) {
+        guestSelect.value = String(selectedGuestCapacity);
+      }
+      renderRoomsGrid();
+      if (currentModalRoomId) {
+        updateModalPricingAndLink();
+      }
+    }
+
+    function resetFilters() {
+      selectedGuestCapacity = 0;
+      const guestSelect = document.getElementById('selectGuestFilter');
+      if (guestSelect) guestSelect.value = '0';
+      setBuildingFilter('all');
+    }
+
+    // =============================
+    // WEDDING & MEETING PACKAGES (TABS & RENDER)
+    // =============================
+    function buildEventWhatsAppUrl(categoryLabel, packageName, priceInfo) {
+      const checkInEl = document.getElementById('checkInDate');
+      const dateStr = formatToDisplayDate(checkInEl ? checkInEl.value : '');
+      const lines = [
+        'Halo Admin Events Ubud Hotel & Cottages Malang,',
+        'Saya ingin menanyakan ketersediaan dan detail reservasi paket acara berikut:',
+        '',
+        `- Kategori: ${categoryLabel}`,
+        `- Nama Paket: ${packageName}`,
+        `- Harga Paket: ${priceInfo}`,
+        `- Rencana Tanggal Acara: ${dateStr}`,
+        '',
+        'Mohon informasi ketersediaan jadwal venue dan detail penawaran. Terima kasih.'
+      ];
+      return `https://wa.me/6281133382287?text=${encodeURIComponent(lines.join('\n'))}`;
+    }
+
+    function renderEventPackages() {
+      const weddingContainer = document.getElementById('weddingPackagesGrid');
+      const meetingContainer = document.getElementById('meetingPackagesGrid');
+
+      if (weddingContainer) {
+        weddingContainer.innerHTML = WEDDING_PACKAGES.map(pkg => {
+          const safeName = pkg.name.replace(/'/g, "\\'");
+          const waUrl = buildEventWhatsAppUrl('Wedding Package', pkg.name, `${pkg.price} — ${pkg.badge}`);
+          return `
+            <article class="room-card bg-white rounded-2xl border border-neutral-200 overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="relative h-60 bg-placeholder-cream overflow-hidden">
+                  <img
+                    src="${pkg.image}"
+                    alt="${pkg.name}"
+                    class="w-full h-full object-cover"
+                    onerror="showMinimalPlaceholder(this, '${pkg.image}', '${safeName}')"
+                  />
+                  <div class="placeholder-view hidden absolute inset-0 bg-placeholder-cream flex flex-col items-center justify-center p-4 text-center"></div>
+
+                  <div class="absolute top-3.5 right-3.5 bg-neutral-900/80 backdrop-blur-sm text-white text-xs font-medium px-3 py-1 rounded-full">
+                    ${pkg.badge}
+                  </div>
+                </div>
+
+                <div class="p-6 space-y-4">
+                  <div class="flex flex-wrap items-start justify-between gap-2 pb-4 border-b border-neutral-100">
+                    <div>
+                      <span class="text-[11px] font-semibold uppercase tracking-wider text-ubud-green block">Wedding Package</span>
+                      <h3 class="text-lg sm:text-xl font-semibold text-neutral-900 mt-0.5">${pkg.name}</h3>
+                    </div>
+                    <div class="text-left sm:text-right">
+                      <span class="text-[11px] text-neutral-500 block">Harga Paket</span>
+                      <span class="text-lg font-semibold text-ubud-green">${pkg.price}</span>
+                    </div>
+                  </div>
+
+                  <div>
+                    <span class="text-xs font-medium text-neutral-500 block mb-2.5">Rincian Paket</span>
+                    <ul class="space-y-2 text-xs sm:text-sm text-neutral-700">
+                      ${pkg.inclusions.map(item => `
+                        <li class="flex items-start gap-2.5">
+                          <span class="w-1.5 h-1.5 rounded-full bg-ubud-green mt-1.5 shrink-0"></span>
+                          <span>${item}</span>
+                        </li>
+                      `).join('')}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="px-6 pb-6 pt-3 border-t border-neutral-100">
+                <a
+                  href="${waUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="w-full block text-center bg-ubud-green text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-lg transition"
+                >
+                  Reservasi via WhatsApp
+                </a>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      if (meetingContainer) {
+        meetingContainer.innerHTML = MEETING_PACKAGES.map(pkg => {
+          const safeName = pkg.name.replace(/'/g, "\\'");
+          const waUrl = buildEventWhatsAppUrl('Meeting in Style', pkg.name, pkg.waPriceSummary);
+          return `
+            <article class="room-card bg-white rounded-2xl border border-neutral-200 overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="relative h-52 bg-placeholder-cream overflow-hidden">
+                  <img
+                    src="${pkg.image}"
+                    alt="${pkg.name}"
+                    class="w-full h-full object-cover"
+                    onerror="showMinimalPlaceholder(this, '${pkg.image}', '${safeName}')"
+                  />
+                  <div class="placeholder-view hidden absolute inset-0 bg-placeholder-cream flex flex-col items-center justify-center p-4 text-center"></div>
+
+                  <div class="absolute top-3.5 right-3.5 bg-neutral-900/80 backdrop-blur-sm text-white text-xs font-medium px-3 py-1 rounded-full">
+                    ${pkg.badge}
+                  </div>
+                </div>
+
+                <div class="p-6 space-y-4">
+                  <div class="pb-4 border-b border-neutral-100">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-ubud-green block">Meeting in Style</span>
+                    <h3 class="text-lg font-semibold text-neutral-900 mt-0.5">${pkg.name}</h3>
+
+                    <div class="mt-3 space-y-1.5">
+                      ${pkg.priceLines.map(p => `
+                        <div class="flex flex-wrap items-baseline gap-1.5">
+                          <span class="text-base font-semibold text-ubud-green">${p.amount}</span>
+                          <span class="text-xs text-neutral-500">${p.note}</span>
+                        </div>
+                      `).join('')}
+                    </div>
+                  </div>
+
+                  <div>
+                    <span class="text-xs font-medium text-neutral-500 block mb-2.5">Fasilitas Termasuk</span>
+                    <ul class="space-y-2 text-xs text-neutral-700 leading-relaxed">
+                      ${pkg.inclusions.map(item => `
+                        <li class="flex items-start gap-2">
+                          <span class="w-1.5 h-1.5 rounded-full bg-ubud-green mt-1.5 shrink-0"></span>
+                          <span>${item}</span>
+                        </li>
+                      `).join('')}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="px-6 pb-6 pt-3 border-t border-neutral-100">
+                <a
+                  href="${waUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="w-full block text-center bg-ubud-green text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-lg transition"
+                >
+                  Reservasi via WhatsApp
+                </a>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+    }
+
+    function setEventTab(tabName) {
+      const weddingPanel = document.getElementById('eventPanel-wedding');
+      const meetingPanel = document.getElementById('eventPanel-meeting');
+      const weddingTabBtn = document.getElementById('eventTab-wedding');
+      const meetingTabBtn = document.getElementById('eventTab-meeting');
+      const subtitleEl = document.getElementById('eventSectionSubtitle');
+
+      if (!weddingPanel || !meetingPanel || !weddingTabBtn || !meetingTabBtn) return;
+
+      const activeClass = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-ubud-green text-white transition';
+      const inactiveClass = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-transparent text-neutral-700 hover:text-neutral-900 transition';
+
+      if (tabName === 'wedding') {
+        weddingPanel.classList.remove('hidden');
+        meetingPanel.classList.add('hidden');
+        weddingTabBtn.className = activeClass;
+        meetingTabBtn.className = inactiveClass;
+        if (subtitleEl) subtitleEl.textContent = 'The Heart of Ubud, The Beginning of Forever';
+      } else {
+        weddingPanel.classList.add('hidden');
+        meetingPanel.classList.remove('hidden');
+        weddingTabBtn.className = inactiveClass;
+        meetingTabBtn.className = activeClass;
+        if (subtitleEl) subtitleEl.textContent = 'Meeting in Style — Ruang Pertemuan & Paket Korporat Bernuansa Bali';
+      }
+    }
+
+    // =============================
+    // MODAL DETAIL KAMAR
+    // =============================
+    function setModalPackage(packageType) {
+      currentModalPackage = packageType;
+      updateModalPricingAndLink();
+    }
+
+    function updateModalPricingAndLink() {
+      const room = ROOM_DATA.find(r => r.id === currentModalRoomId);
+      if (!room) return;
+
+      const roomOnlyBtn = document.getElementById('modalPkgRoomOnlyBtn');
+      const breakfastBtn = document.getElementById('modalPkgBreakfastBtn');
+      const roomOnlyPriceEl = document.getElementById('modalPkgRoomOnlyPrice');
+      const breakfastPriceEl = document.getElementById('modalPkgBreakfastPrice');
+      const modalPriceLabel = document.getElementById('modalPriceLabel');
+      const modalPriceEl = document.getElementById('modalPrice');
+      const modalUnitRateNote = document.getElementById('modalUnitRateNote');
+      const modalBookBtn = document.getElementById('modalBookBtn');
+
+      const activeBtnClass = 'px-3 py-2.5 rounded-xl border text-left transition bg-ubud-green text-white border-ubud-green';
+      const inactiveBtnClass = 'px-3 py-2.5 rounded-xl border text-left transition bg-neutral-50 text-neutral-700 border-neutral-200 hover:border-neutral-400';
+
+      const roomOnlyRate = parseRupiahAmount(room.priceRoomOnly);
+      const breakfastRate = parseRupiahAmount(room.priceBreakfast);
+
+      if (roomOnlyPriceEl) roomOnlyPriceEl.textContent = `${formatRupiahAmount(roomOnlyRate)} / malam`;
+      if (breakfastPriceEl) breakfastPriceEl.textContent = `${formatRupiahAmount(breakfastRate)} / malam`;
+
+      if (roomOnlyBtn && breakfastBtn) {
+        if (currentModalPackage === 'breakfast') {
+          roomOnlyBtn.className = inactiveBtnClass;
+          breakfastBtn.className = activeBtnClass;
+        } else {
+          roomOnlyBtn.className = activeBtnClass;
+          breakfastBtn.className = inactiveBtnClass;
+        }
+      }
+
+      const nights = getStayNights();
+      const selectedRate = currentModalPackage === 'breakfast' ? breakfastRate : roomOnlyRate;
+      const packageLabel = currentModalPackage === 'breakfast' ? 'Termasuk Sarapan' : 'Tanpa Sarapan';
+      const totalAmount = formatRupiahAmount(selectedRate * nights);
+
+      if (modalPriceLabel) {
+        modalPriceLabel.textContent = `Estimasi ${nights} malam (${packageLabel})`;
+      }
+      if (modalPriceEl) {
+        modalPriceEl.textContent = totalAmount;
+      }
+      if (modalUnitRateNote) {
+        modalUnitRateNote.textContent = nights > 1 ? `${formatRupiahAmount(selectedRate)} × ${nights} malam` : `${formatRupiahAmount(selectedRate)} / malam`;
+      }
+
+      if (modalBookBtn) {
+        modalBookBtn.href = buildWhatsAppUrl(room.name, currentModalPackage);
+        modalBookBtn.onclick = function() {
+          this.href = buildWhatsAppUrl(room.name, currentModalPackage);
+        };
+      }
+    }
+
     function openDetailModal(roomId) {
       currentModalRoomId = roomId;
+      currentModalPackage = 'roomOnly';
       const room = ROOM_DATA.find(r => r.id === roomId);
       if (!room) return;
 
       document.getElementById('modalCategory').textContent = room.category;
       document.getElementById('modalTitle').textContent = room.name;
       document.getElementById('modalDesc').textContent = room.description;
-      document.getElementById('modalPrice').textContent = room.priceRoomOnly;
 
       document.getElementById('modalSpecRows').innerHTML = `
+        <div class="py-2 flex justify-between"><span class="text-neutral-500">Kapasitas Maksimal</span><span class="font-medium text-neutral-900">Maks. ${room.maxGuests} Dewasa</span></div>
         <div class="py-2 flex justify-between"><span class="text-neutral-500">Luas Kamar</span><span class="font-medium text-neutral-900">${room.size}</span></div>
         <div class="py-2 flex justify-between"><span class="text-neutral-500">Tipe Kasur</span><span class="font-medium text-neutral-900">${room.bed}</span></div>
         <div class="py-2 flex justify-between"><span class="text-neutral-500">Kamar Mandi</span><span class="font-medium text-neutral-900">${room.bath}</span></div>
@@ -972,8 +1826,12 @@
         <span class="px-2.5 py-1 rounded-md bg-neutral-100 text-neutral-700 text-xs">${f}</span>
       `).join('');
 
+      updateModalPricingAndLink();
       updateModalPhoto(room.activeSlide);
-      document.getElementById('roomDetailModal').classList.remove('hidden');
+
+      const modal = document.getElementById('roomDetailModal');
+      modal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
     }
 
     function updateModalPhoto(index) {
@@ -994,7 +1852,7 @@
       document.getElementById('modalPhotoDate').textContent = `Foto: ${photo.date} • ${photo.label}`;
 
       document.getElementById('modalAngleButtons').innerHTML = room.photos.map((p, idx) => `
-        <button onclick="updateModalPhoto(${idx})" class="px-3 py-2 rounded-lg border text-left text-xs transition ${idx === index ? 'bg-ubud-green text-white border-ubud-green' : 'bg-neutral-50 text-neutral-700 border-neutral-200 hover:border-neutral-400'}">
+        <button type="button" onclick="updateModalPhoto(${idx})" class="px-3 py-2 rounded-lg border text-left text-xs transition ${idx === index ? 'bg-ubud-green text-white border-ubud-green' : 'bg-neutral-50 text-neutral-700 border-neutral-200 hover:border-neutral-400'}">
           <span class="font-medium block">${p.label}</span>
           <span class="text-[10px] opacity-75">${p.date}</span>
         </button>
@@ -1004,11 +1862,30 @@
     }
 
     function closeDetailModal() {
-      document.getElementById('roomDetailModal').classList.add('hidden');
+      const modal = document.getElementById('roomDetailModal');
+      if (!modal || modal.classList.contains('hidden')) return;
+      modal.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
     }
 
+    function handleModalBackdropClick(event) {
+      if (event.target === event.currentTarget) {
+        closeDetailModal();
+      }
+    }
+
+    // Tutup modal menggunakan tombol Escape pada keyboard
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        closeDetailModal();
+      }
+    });
+
+    // Inisialisasi tanggal otomatis dan katalog saat halaman dimuat
     window.onload = function() {
+      initDefaultDates();
       renderRoomsGrid();
+      renderEventPackages();
     };
   </script>
 </body>
